@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sun Rising</title>
+  <style>
+    body {
+      background-color: rgb(11, 11, 30);
+      height: 100vh;
+      width: 100%;
+      margin: 0;
+      overflow: hidden;
+      animation: riverside 10s linear infinite;
+    }
+
+    /* Background color transition (night → morning → day) */
+    @keyframes riverside {
+      0% {
+        background-color: rgb(11, 11, 30);   /* Night */
+      }
+      50% {
+        background-color: rgb(135, 209, 228); /* Morning */
+      }
+      100% {
+        background-color: rgb(240, 180, 137); /* Sunset */
+      }
+    }
+
+    #sun {
+      width: 200px;
+      height: 200px;
+      background-color: rgb(251, 28, 3);
+      border-radius: 50%;
+      position: absolute;
+      left: 50%;
+      top: 100%;
+      animation: sunrise 10s linear infinite;
+    }
+
+    /* Sun movement (bottom → top → bottom) */
+    @keyframes sunrise {
+      0% {
+        top: 100%; /* Start below screen */
+      }
+      50% {
+        top: 20%;  /* Midday position */
+        background-color: yellow; /* Sun gets brighter */
+      }
+      100% {
+        top: 100%; /* Back down like sunset */
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="sun"></div>
+</body>
+</html>
